@@ -1,0 +1,14 @@
+[Unit]
+Description=StockPing self-hosted VPS stock monitor (poller)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/stockping
+ExecStart=/opt/stockping/.venv/bin/python /opt/stockping/poller.py
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,7 @@
+*.db
+.env
+__pycache__/
+*.log
+config.json
+sp_*.json
+backup-*/

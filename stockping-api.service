@@ -1,0 +1,14 @@
+[Unit]
+Description=StockPing self-hosted local API (127.0.0.1:8091)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/stockping
+ExecStart=/usr/bin/python3 /opt/stockping/api.py
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

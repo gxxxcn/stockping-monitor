@@ -1,0 +1,14 @@
+[Unit]
+Description=StockPing alert sender via Telegram bot
+After=stockping.service
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/stockping
+Environment=TZ=Asia/Shanghai
+ExecStart=/opt/stockping/.venv/bin/python /opt/stockping/sender.py
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
